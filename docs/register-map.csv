@@ -1,0 +1,15 @@
+tag,description,atv310_code,mnemonic,modbus_logic_addr_dec,hex,kinco_4x_if_1based,data_type,raw_unit,hmi_decimals,display_unit,access,source
+ETA,Status word,-,ETA,3201,16#0C81,3202,WORD bitstring,-,0,-,R,EAV94279 v1.4 / EAV94278 p.12
+RFR,Output frequency (estimated motor frequency signed),802,rFr,3202,16#0C82,3203,INT16 signed,0.1 Hz,1,Hz,R,EAV94279 v1.4
+FRH,Frequency reference before ramp,-,FrH,3203,16#0C83,3204,INT16 signed,0.1 Hz,1,Hz,R,EAV94279 v1.4
+LCR,Motor current (estimated),803,LCr,3204,16#0C84,3205,UINT16,0.1 A,1,A,R,EAV94279 v1.4
+ULN,Mains voltage (from DC bus),807,ULn,3207,16#0C87,3208,UINT16,1 V,0,V,R,EAV94279 v1.4
+THD,Drive thermal state,809,tHd,3209,16#0C89,3210,UINT16,1 %,0,%,R,EAV94279 v1.4
+OPR,Output power (100% = nominal motor power nPr),810,OPr,3211,16#0C8B,3212,INT16 signed,1 %,0,%,R,EAV94279 v1.4
+THR,Motor thermal state,808,tHr,9630,16#259E,9631,UINT16,1 %,0,%,R,EAV94279 v1.4
+HMIS,Product status,811,-,3240,16#0CA8,3241,WORD enum,-,0,-,R,EAV94279 v1.4
+LFT,Current fault code,-,LFt,7121,16#1BD1,7122,WORD enum,-,0,-,R,EAV94279 v1.4
+NPR,Nominal motor power,302,nPr,9613,16#258D,9614,UINT16,see manual (rating list),-,kW,R/WS,EAV94279 v1.4 (unit not stated)
+UNS,Nominal motor voltage,304,UnS,9601,16#2581,9602,UINT16,1 V,0,V,R/WS,EAV94279 v1.4
+NCR,Nominal motor current,305,nCr,9603,16#2583,9604,UINT16,0.1 A,1,A,R/WS,EAV94279 v1.4
+FRS,Nominal motor frequency,306,FrS,9602,16#2582,9603,UINT16,0.1 Hz,1,Hz,R/WS,EAV94279 v1.4
