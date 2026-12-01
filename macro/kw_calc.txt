@@ -1,0 +1,15 @@
+// Template perhitungan kW untuk Kinco DTools macro (pseudo-C).
+// Sesuaikan nama variabel/alamat dengan Macro editor DTools Anda.
+// Variabel macro yang di-link ke alamat:
+//   opr1   -> VSD1 4x 3211 (atau 3212 jika driver 1-based), short (signed 16-bit)
+//   opr2   -> VSD2 4x 3211 / 3212, short
+//   pn1x10 -> LW 100 (retentif), Pn motor VSD1 dalam 0.1 kW, contoh 7.5 kW = 75
+//   pn2x10 -> LW 101 (retentif)
+//   kw1x10 -> LW 110, ditampilkan dengan 1 desimal
+//   kw2x10 -> LW 111
+// Jalankan sebagai cyclic macro, 500 ms.
+
+kw1x10 = (opr1 * pn1x10) / 100;   // contoh: 75 % x 75 / 100 = 56 -> 5.6 kW
+kw2x10 = (opr2 * pn2x10) / 100;
+// Hati-hati overflow 16-bit: OPr maks wajar ~200 %, Pn x10 maks 220 (22 kW) -> 44000,
+// jadi gunakan tipe int 32-bit untuk perkalian jika tersedia.
